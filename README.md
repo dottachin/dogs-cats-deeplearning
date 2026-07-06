@@ -15,7 +15,17 @@ Puis ouvrir http://localhost:8501
 > Le fichier `model_cats_dogs.keras` est généré par la section 12 du notebook
 > et doit se trouver dans ce dossier.
 
-## Déploiement sur Render
+## Déploiement sur Streamlit Community Cloud
+
+1. Pousser ce dossier dans un repo GitHub.
+2. Sur [share.streamlit.io](https://share.streamlit.io) : **New app** → choisir le repo,
+   branche `main`, main module `app.py`.
+3. ⚠️ **Important** : dans **Advanced settings**, choisir **Python 3.13** (ou 3.12).
+   TensorFlow n'a pas encore de wheels pour Python 3.14 (le défaut de la plateforme),
+   l'installation échoue sinon. Si l'app existe déjà avec le mauvais Python,
+   la supprimer et la redéployer avec le bon réglage.
+
+## Déploiement sur Render (alternative)
 
 1. Créer un repo GitHub contenant le contenu de ce dossier (`app.py`,
    `requirements.txt`, `model_cats_dogs.keras`).
