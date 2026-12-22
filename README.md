@@ -1,7 +1,32 @@
 # 🐶🐱 Dogs vs Cats — Web App
 
-Application Streamlit qui charge le modèle final du projet (transfer learning
-MobileNetV2, format `.keras`) et prédit si une image uploadée est un chien ou un chat.
+Projet final de classification d'images : un notebook qui construit et compare
+plusieurs CNN, et une application Streamlit qui charge le modèle final (transfer
+learning MobileNetV2, format `.keras`) et prédit si une image uploadée est un chien ou un chat.
+
+## Contenu
+
+| Fichier | Rôle |
+|---|---|
+| `projet_final_classification_images.ipynb` | Notebook du projet, rempli avec les outputs (sections 1 à 12) |
+| `app.py` | Webapp Streamlit |
+| `model_cats_dogs.keras` | Modèle définitif, sauvegardé par la section 12 du notebook |
+| `render.yaml` | Configuration de déploiement Render |
+
+## Résultats (1000 images de test)
+
+| Modèle | Accuracy |
+|---|---|
+| CNN from scratch | 74,1 % |
+| CNN + data augmentation | 80,1 % |
+| Transfer learning MobileNetV2 (modèle retenu) | **98,1 %** |
+
+## Relancer le notebook
+
+Extraire `data_cats_and_dogs.zip` dans un dossier `data/` à la racine du projet
+(`data/data_cats_and_dogs/train` et `.../validation`, sous-dossiers `cats` et `dogs`).
+Le dossier `data/` est ignoré par git. Dépendances supplémentaires pour le notebook :
+`pandas matplotlib seaborn scikit-learn scipy`.
 
 ## Lancer en local
 
@@ -25,7 +50,12 @@ Puis ouvrir http://localhost:8501
    l'installation échoue sinon. Si l'app existe déjà avec le mauvais Python,
    la supprimer et la redéployer avec le bon réglage.
 
-## Déploiement sur Render (alternative)
+## Déploiement sur Render (stack recommandé par les consignes)
+
+Le plus simple : sur [render.com](https://render.com), **New → Blueprint** → connecter
+ce repo. Render lit `render.yaml` et configure le service automatiquement.
+
+Ou manuellement :
 
 1. Créer un repo GitHub contenant le contenu de ce dossier (`app.py`,
    `requirements.txt`, `model_cats_dogs.keras`).
